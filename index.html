@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b3552"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jean Monnet">
 <title>Lycée Jean Monnet – Yzeure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet"><style>
 :root{--bg:#f3f6f5;--sf:#fff;--ink:#0e2a47;--mute:#5a6b78;--brand:#00806a;--hi:#f2b705;--line:#dbe5e2;--red:#8b0000;--hero:#0e2a47;
@@ -184,7 +185,7 @@ function push(){if(!S.email||!S.token)return;dirty=true;clearTimeout(pt);pt=setT
 function save(){lsave();push()}
 function busy(){return/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")}
 function pull(){if(dirty||busy())return;fetch("/api/state").then(function(r){return r.json()}).then(function(j){if(dirty||busy())return;S.cancel=j.cancel||{};S.edit=j.edit||{};S.so=j.so||{};S.hw=j.hw||[];lsave();render()}).catch(function(){})}
-function initDb(){fetch("/photos.json").then(function(r){return r.json()}).then(function(j){PH=j;render()}).catch(function(){});pull();setInterval(pull,30000)}
+function initDb(){if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});fetch("/photos.json").then(function(r){return r.json()}).then(function(j){PH=j;render()}).catch(function(){});pull();setInterval(pull,30000)}
 function ck(d,i){return iso(d)+"|"+i}
 function row(l,d,i){
 var x=S.cancel[ck(d,i)],e=S.edit[ck(d,i)]||{},nm=e.n||l.n,col=l.c,pp=e.p!=null?e.p:l.p,gg=e.g!=null?e.g:l.g,rr=e.r!=null?e.r:l.r,nw=new Date(),mn=nw.getHours()*60+nw.getMinutes(),s0=iso(d),t0=iso(nw),dn=s0<t0||(s0===t0&&mn>=l.b*60),cu=s0===t0&&mn>=l.a*60&&mn<l.b*60;
