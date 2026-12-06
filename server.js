@@ -10,7 +10,7 @@ const UP = (process.env.UPSTASH_URL || "").replace(/\/$/, ""), UT = process.env.
 const EMPTY = () => ({ cancel: {}, edit: {}, so: {}, hw: [] });
 let state = EMPTY();
 const INDEX = fs.readFileSync(path.join(__dirname, "index.html"));
-const FILES = { "/logo.jpg": "image/jpeg", "/bg.jpg": "image/jpeg", "/photos.json": "application/json" };
+const FILES = { "/logo.jpg": "image/jpeg", "/bg.jpg": "image/jpeg", "/photos.json": "application/json", "/manifest.webmanifest": "application/manifest+json", "/sw.js": "text/javascript", "/icon-192.png": "image/png", "/icon-512.png": "image/png" };
 
 async function up(cmd) {
   const r = await fetch(UP, { method: "POST", headers: { Authorization: "Bearer " + UT }, body: JSON.stringify(cmd) });
@@ -72,7 +72,7 @@ http.createServer(async (req, res) => {
       return send(res, 200, { email: e, token: makeToken(e) });
     }
     if (FILES[url] && fs.existsSync(path.join(__dirname, url))) {
-      res.writeHead(200, { "Content-Type": FILES[url], "Cache-Control": "public, max-age=86400" });
+      res.writeHead(200, { "Content-Type": FILES[url], "Cache-Control": url === "/sw.js" ? "no-cache" : "public, max-age=86400" });
       return res.end(fs.readFileSync(path.join(__dirname, url)));
     }
     if (url === "/health") return send(res, 200, { ok: true });
